@@ -16,8 +16,8 @@ public static class PositionUtilities
     /// <param name="count">The amount of positions on the circle</param>
     /// <param name="distance">Distance between points on the circle</param>
     /// <returns>Positions and rotations of objects on the circle</returns>
-    public static IEnumerable<PositionAndRotation> GetAutoCirclePositions(int count, float distance)
-        => GetCirclePositions(count, count * distance / (2 * Mathf.PI));
+    public static IEnumerable<PositionAndRotation> GetAutoCirclePositions(int count, float distance, float minRadius = float.Epsilon, float maxRadius = float.MaxValue)
+        => GetCirclePositions(count, Mathf.Max(minRadius, Mathf.Min(maxRadius, count * distance / (2 * Mathf.PI))));
 
 
     /// <summary>
