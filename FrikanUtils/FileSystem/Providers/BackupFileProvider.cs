@@ -6,6 +6,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
+using LabApi.Loader;
 using LabApi.Loader.Features.Paths;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Loader.Features.Yaml;
@@ -56,9 +57,8 @@ public class BackupFileProvider : BaseFileProvider
             return null;
         }
         
-        var dirPath = Path.Combine(PathManager.Configs.FullName,
-            Server.Port.ToString(),
-            UtilitiesPlugin.Instance.Name,
+        var dirPath = Path.Combine(
+            UtilitiesPlugin.Instance.GetConfigDirectory().FullName,
             DownloadDir
         );
 
@@ -84,7 +84,7 @@ public class BackupFileProvider : BaseFileProvider
         
             Logger.Info($"Attempting to download {folder}/{holidayFilename} ({info.Version}) from a backup URL");
             var response = await _httpClient.GetAsync(info.URL);
-            if (response.StatusCode != HttpStatusCode.OK)
+            if (!response.IsSuccessStatusCode)
             {
                 continue;
             }

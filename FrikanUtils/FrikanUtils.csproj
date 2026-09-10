@@ -123,6 +123,7 @@
         <Compile Include="Keycard\Patches\CustomKeycard914Patch.cs" />
         <Compile Include="Keycard\Patches\KeycardCollisionPatch.cs" />
         <Compile Include="Keycard\RainbowKeycardHandler.cs" />
+        <Compile Include="Localization\LocalizationHandler.cs" />
         <Compile Include="Npc\BaseNpcComponent.cs" />
         <Compile Include="Npc\Enums\DestroyReason.cs" />
         <Compile Include="Npc\Enums\NpcState.cs" />
