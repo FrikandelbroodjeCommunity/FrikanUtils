@@ -33,7 +33,7 @@ public class PlayerMenu
     private readonly List<MenuBase> _shownMenus = [];
     private readonly List<string> _selectorOptions = [];
 
-    private ServerSpecificSettingBase[] _settingsOverride;
+    private ServerSpecificSettingBase[] _settingsOverride = [];
 
     internal PlayerMenu(Player user)
     {
@@ -48,7 +48,11 @@ public class PlayerMenu
 
     internal void Update(bool force, ServerSpecificSettingBase[] settingOverride = null)
     {
-        _settingsOverride = settingOverride;
+        if (settingOverride != null)
+        {
+            _settingsOverride = settingOverride;
+        }
+        
         if (!force && !_isOpen)
         {
             _isDirty = true;
@@ -98,7 +102,7 @@ public class PlayerMenu
             Rendering.Add(item);
         }
 
-        ServerSpecificSettingsSync.SendToPlayer(TargetPlayer.ReferenceHub, Rendering.ToArray());
+        TargetPlayer.ReferenceHub.connectionToClient.Send(new SSSEntriesPack(Rendering.ToArray(), ServerSpecificSettingsSync.Version));
         ServerSpecificSettingsSync.ReceivedUserSettings[TargetPlayer.ReferenceHub] = Rendering;
         
         RenderingItems.Clear();

@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using UserSettings.ServerSpecific;
 
@@ -14,12 +15,17 @@ internal static class ServerSpecificSettingBasePatch
     }
 
     [HarmonyPatch(nameof(ServerSpecificSettingBase.OriginalDefinition), MethodType.Getter)]
-    [HarmonyPostfix]
+    [HarmonyPrefix]
     // ReSharper disable once InconsistentNaming
-    public static void OnGetOriginalDefinition(ServerSpecificSettingBase __instance,
+    public static bool OnGetOriginalDefinition(ServerSpecificSettingBase __instance,
         // ReSharper disable once InconsistentNaming
         ref ServerSpecificSettingBase __result)
     {
-        __result ??= __instance;
+        __result = ServerSpecificSettingsSync.DefinedSettings?.FirstOrDefault(x
+                       => x != null 
+                          && x.SettingId == __instance.SettingId
+                          && x.GetType() == __instance.GetType()) 
+                   ?? __instance;
+        return false;
     }
 }
