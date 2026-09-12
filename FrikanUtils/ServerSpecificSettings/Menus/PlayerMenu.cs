@@ -48,6 +48,14 @@ public class PlayerMenu
 
     internal void Update(bool force, ServerSpecificSettingBase[] settingOverride = null)
     {
+        // Check if we still have a connection to the player
+        if (TargetPlayer.IsDestroyed
+            || TargetPlayer.ReferenceHub == null 
+            || TargetPlayer.ReferenceHub.connectionToClient == null)
+        {
+            return;
+        }
+        
         if (settingOverride != null)
         {
             _settingsOverride = settingOverride;
