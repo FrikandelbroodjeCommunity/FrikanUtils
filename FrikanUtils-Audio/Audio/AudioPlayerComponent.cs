@@ -118,6 +118,7 @@ public class AudioPlayerComponent : MonoBehaviour
 
     private void OnDestroy()
     {
+        _reader.Dispose();
         _encoder.Dispose();
         _playbackBuffer.Dispose();
     }

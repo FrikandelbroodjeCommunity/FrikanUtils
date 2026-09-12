@@ -31,7 +31,7 @@ internal class HintSender : MonoBehaviour
         // Process the hints
         var color = UtilitiesPlugin.PluginConfig.RainbowTextColors[_color];
         var duration = _time * 1.5f;
-        foreach (var player in Player.List.Where(x => x.IsPlayer && x.Role != RoleTypeId.Tutorial))
+        foreach (var player in Player.List.Where(x => x.IsPlayer && x.Role != RoleTypeId.Tutorial && x.IsReady))
         {
             var hint = LabApi.Features.Wrappers.Round.IsRoundStarted
                 ? HintHandler.GetGameText(player, color)
