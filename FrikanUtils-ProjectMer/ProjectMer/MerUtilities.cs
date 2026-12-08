@@ -1,20 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using AdminToys;
-using FrikanUtils.FileSystem;
-using FrikanUtils.ProjectMer.Patches;
 using FrikanUtils.Utilities;
 using Interactables.Interobjects.DoorUtils;
 using LabApi.Features.Wrappers;
-using LiteNetLib4Mirror.Open.Nat;
-using MEC;
 using Mirror;
-using ProjectMER.Features;
 using ProjectMER.Features.Objects;
-using ProjectMER.Features.Serializable.Schematics;
 using UnityEngine;
 using Logger = LabApi.Features.Console.Logger;
 using Object = UnityEngine.Object;
@@ -91,11 +83,11 @@ public static partial class MerUtilities
 
         switch (toy.PrimitiveType)
         {
-            case PrimitiveType.Sphere:
+            case PrimitiveToyType.Sphere:
                 created.NetworkShape = InvisibleInteractableToy.ColliderShape.Sphere;
                 break;
-            case PrimitiveType.Capsule:
-            case PrimitiveType.Cylinder:
+            case PrimitiveToyType.Capsule:
+            case PrimitiveToyType.Cylinder:
                 created.NetworkShape = InvisibleInteractableToy.ColliderShape.Capsule;
                 break;
             default:
@@ -125,7 +117,7 @@ public static partial class MerUtilities
     {
         var door = NetworkClient.prefabs.Values.First(x => x.name.Contains("EZ"));
 
-        foreach (var schematicObj in obj.AttachedBlocks.Where(x => x.name.ContainsIgnoreCase("SpawnDoor")))
+        foreach (var schematicObj in obj.AttachedBlocks.Where(x => x.name.ToLowerInvariant().Contains("spawndoor")))
         {
             var transform = schematicObj.transform;
             var doorObj = Object.Instantiate(door, transform.position, transform.rotation);

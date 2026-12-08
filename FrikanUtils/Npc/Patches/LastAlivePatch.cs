@@ -5,7 +5,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using LabApi.Features.Console;
 using LabApi.Features.Wrappers;
-using PlayerRoles.PlayableScps.HumanTracker;
+using PlayerRoles.PlayableScps.Trackers;
 
 namespace FrikanUtils.Npc.Patches;
 

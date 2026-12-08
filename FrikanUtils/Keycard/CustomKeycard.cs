@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using InventorySystem.Items.Keycards;
 using LabApi.Features.Wrappers;
 using Mirror;

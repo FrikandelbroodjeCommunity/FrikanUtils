@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using FrikanUtils.Utilities;
+using LabApi.Features.Console;
 using LabApi.Loader.Constants;
 using LabApi.Loader.Features.Yaml;
 using MapGeneration.Holidays;
@@ -94,7 +96,7 @@ public abstract class BaseFileProvider : IEquatable<BaseFileProvider>, IComparab
     {
         foreach (HolidayType type in Enum.GetValues(typeof(HolidayType)))
         {
-            if (!HolidayUtils.IsHolidayActive(type) || type == HolidayType.None || !allowedTypes.Contains(type)) continue;
+            if (!type.IsActive() || type == HolidayType.None || (allowedTypes != null && !allowedTypes.Contains(type))) continue;
             yield return $"{type}-{filename}";
         }
 

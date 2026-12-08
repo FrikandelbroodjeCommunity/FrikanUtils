@@ -1,4 +1,5 @@
-﻿using InventorySystem.Items.Usables.Scp1344;
+﻿using InventorySystem.Items;
+using InventorySystem.Items.Usables.Scp1344;
 using LabApi.Features.Wrappers;
 using Scp1344Item = LabApi.Features.Wrappers.Scp1344Item;
 

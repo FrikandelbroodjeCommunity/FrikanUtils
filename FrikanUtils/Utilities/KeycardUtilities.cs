@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using LabApi.Features.Wrappers;
 using MEC;
 using KeycardItem = InventorySystem.Items.Keycards.KeycardItem;

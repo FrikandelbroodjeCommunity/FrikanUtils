@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using InventorySystem.Items;
 using Scp914;
 using Scp914.Processors;
 
