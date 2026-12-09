@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+    <Target Label="Pre build events" Name="PreBuild" AfterTargets="PreBuildEvent">
+        <Message Text="Copy dependency DLL"/>
+        <Copy SourceFiles="$(SolutionDir)/FrikanUtils-Dependency/bin/$(ConfigurationName)/FrikanUtils_Dependency.dll"
+              DestinationFolder="$(SolutionDir)/$(ProjectName)"/>
+
+        <Message Text="Update build time"/>
+        <PropertyGroup>
+            <BuildTimeTicks>$([System.DateTime]::UtcNow.Ticks)</BuildTimeTicks>
+        </PropertyGroup>
+        <ItemGroup>
+            <BuildTimeLines Include="namespace FrikanUtils {&#x0A; public class BuildTime {&#x0A; public static readonly System.DateTime CurrentBuildTime = new System.DateTime($(BuildTimeTicks))%3B&#x0A; }&#x0A; }" />
+        </ItemGroup>
+        <WriteLinesToFile File="$(ProjectDir)BuildTime.cs"
+                          Lines="@(BuildTimeLines)"
+                          Overwrite="true" WriteOnlyWhenDifferent="true"
+                          Encoding="Unicode" />
+    </Target>
+    <Target Label="Post build events" Name="PostBuild" AfterTargets="PostBuildEvent" Condition="$(ConfigurationName) == SoftDeploy And $(ProjectName) != PluginTemplate And $(ProjectName) != EventTemplate">
+        <Message Text="Copying mod DLL to build directory"/>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(SolutionDir)/AllPlugins"/>
+        <Message Text="Copying mod pdb to build directory"/>
+        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(SolutionDir)/AllPlugins"/>
+    </Target>
+</Project>

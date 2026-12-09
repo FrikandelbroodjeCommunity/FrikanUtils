@@ -6,3 +6,6 @@ riderModule.iml
 /.idea/
 /AllPlugins/
 FrikanUtils.sln.DotSettings.user
+msbuild.log
+FrikanUtils/FrikanUtils_Dependency.dll
+FrikanUtils/BuildTime.cs

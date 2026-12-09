@@ -2,9 +2,7 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrikanUtils", "FrikanUtils\FrikanUtils.csproj", "{DFCD217D-4E09-42AD-A1F7-271C2F7C3EA0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrikanUtils-Audio", "FrikanUtils-Audio\FrikanUtils-Audio.csproj", "{4173091E-CD7F-46D9-8A93-3119A55A4D2A}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrikanUtils-ProjectMer", "FrikanUtils-ProjectMer\FrikanUtils-ProjectMer.csproj", "{70288E77-27E4-4B45-A35F-45BC19B1B5D2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FrikanUtils-Dependency", "FrikanUtils-Dependency\FrikanUtils-Dependency.csproj", "{E87BE277-AE1B-4136-8648-6B8628B08C2A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -19,17 +17,11 @@ Global
 		{DFCD217D-4E09-42AD-A1F7-271C2F7C3EA0}.Release|Any CPU.Build.0 = Release|Any CPU
 		{DFCD217D-4E09-42AD-A1F7-271C2F7C3EA0}.SoftDeploy|Any CPU.ActiveCfg = SoftDeploy|Any CPU
 		{DFCD217D-4E09-42AD-A1F7-271C2F7C3EA0}.SoftDeploy|Any CPU.Build.0 = SoftDeploy|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.SoftDeploy|Any CPU.ActiveCfg = SoftDeploy|Any CPU
-		{4173091E-CD7F-46D9-8A93-3119A55A4D2A}.SoftDeploy|Any CPU.Build.0 = SoftDeploy|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.SoftDeploy|Any CPU.ActiveCfg = SoftDeploy|Any CPU
-		{70288E77-27E4-4B45-A35F-45BC19B1B5D2}.SoftDeploy|Any CPU.Build.0 = SoftDeploy|Any CPU
+		{E87BE277-AE1B-4136-8648-6B8628B08C2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+								{E87BE277-AE1B-4136-8648-6B8628B08C2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+								{E87BE277-AE1B-4136-8648-6B8628B08C2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+								{E87BE277-AE1B-4136-8648-6B8628B08C2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E87BE277-AE1B-4136-8648-6B8628B08C2A}.SoftDeploy|Any CPU.ActiveCfg = SoftDeploy|Any CPU
+		{E87BE277-AE1B-4136-8648-6B8628B08C2A}.SoftDeploy|Any CPU.Build.0 = SoftDeploy|Any CPU
 	EndGlobalSection
 EndGlobal
