@@ -69,7 +69,7 @@ public class PlayerMenu
         _isDirty = false;
         _shownMenus.Clear();
 
-        Logger.Debug($"Updating player {TargetPlayer.LogName}", UtilitiesPlugin.PluginConfig.Debug);
+        Logger.Debug($"Updating player {TargetPlayer.LogName}", UtilitiesPlugin.Debug);
         if (SSSHandler.RegisteredMenus.Count == 0)
         {
             ServerSpecificSettingsSync.SendToPlayer(TargetPlayer.ReferenceHub, []);
@@ -308,7 +308,7 @@ public class PlayerMenu
         }
         catch (Exception e)
         {
-            Logger.Debug($"Exception while rendering menu: {menu.Name}.\n{e}", UtilitiesPlugin.PluginConfig.Debug);
+            Logger.Debug($"Exception while rendering menu: {menu.Name}.\n{e}", UtilitiesPlugin.Debug);
         }
 
         return addedItem;

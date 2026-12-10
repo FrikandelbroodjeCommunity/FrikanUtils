@@ -83,7 +83,7 @@ internal static class LoadActionsPatch
             return;
         }
 
-        foreach (var str in RaHandler.Modules
+        foreach (var str in CustomDummyHandler.Modules
                      .Where(module => module.HasPermission(_currentPlayer))
                      .SelectMany(module => module.GetStrings(_currentPlayer, dummyPlayer)))
         {

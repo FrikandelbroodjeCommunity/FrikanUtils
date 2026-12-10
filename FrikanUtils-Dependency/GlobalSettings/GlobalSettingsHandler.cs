@@ -15,8 +15,8 @@ public static class GlobalSettingsHandler
 {
     internal static readonly List<IGlobalSetting> ClientSettings = [];
     internal static readonly List<IGlobalSetting> ServerSettings = [new HolidayOverrideSetting()];
-    internal static readonly GlobalServerSettingsMenu ServerMenu = new();
-    internal static readonly GlobalClientSettingsMenu ClientMenu = new();
+    private static readonly GlobalServerSettingsMenu ServerMenu = new();
+    private static readonly GlobalClientSettingsMenu ClientMenu = new();
 
     private static readonly GlobalSettingComparer Comparer = new();
 

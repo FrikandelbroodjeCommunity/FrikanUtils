@@ -124,7 +124,7 @@ internal static class ServerSpecificSettingSyncPatch
         }
         catch (Exception e)
         {
-            if (UtilitiesPlugin.PluginConfig.Debug)
+            if (UtilitiesPlugin.Debug)
             {
                 Logger.Error($"Exception while receiving SSS packet for player {player.LogName}: {e}");
             }

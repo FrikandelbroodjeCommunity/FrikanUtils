@@ -44,4 +44,10 @@ public class AudioModule : RequireAssemblyModule
         GlobalSettingsHandler.UnregisterSetting(_volumeSetting);
         GlobalSettingsHandler.UnregisterSetting(_speakerVolumeSetting);
     }
+
+    /// <inheritdoc />
+    public override bool Available()
+    {
+        return base.Available() && UtilitiesPlugin.PluginConfig.AudioConfig.IsEnabled;
+    }
 }

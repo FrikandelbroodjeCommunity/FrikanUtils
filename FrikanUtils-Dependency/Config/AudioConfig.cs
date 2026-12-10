@@ -6,6 +6,9 @@ namespace FrikanUtils.Config;
 
 public class AudioConfig
 {
+    [Description("Whether the audio module can be enabled")]
+    public bool IsEnabled { get; set; } = true;
+    
     [Description("Default audio bot name")]
     public string DefaultName { get; set; } = "Music Bot";
 

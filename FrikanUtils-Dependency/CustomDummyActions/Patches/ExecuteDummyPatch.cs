@@ -42,18 +42,18 @@ internal static class ExecuteDummyPatch
 
         // Get the targeted module
         var moduleName = arguments.At(1);
-        var module = RaHandler.Modules
+        var module = CustomDummyHandler.Modules
             .FirstOrDefault(x => x.Name.Replace(" ", "_") == moduleName);
         if (module == null || !module.HasPermission(player))
         {
-            Logger.Debug($"Could not find the module {moduleName}", UtilitiesPlugin.PluginConfig.Debug);
+            Logger.Debug($"Could not find the module {moduleName}", UtilitiesPlugin.Debug);
             return true;
         }
 
         var executable = module.GetAction(player, ids.Select(Player.Get).ToList(), arguments.At(2));
         if (!executable.IsValid())
         {
-            Logger.Debug("Executable is not valid", UtilitiesPlugin.PluginConfig.Debug);
+            Logger.Debug("Executable is not valid", UtilitiesPlugin.Debug);
             return true;
         }
 

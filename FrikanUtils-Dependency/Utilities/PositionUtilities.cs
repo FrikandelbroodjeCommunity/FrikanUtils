@@ -28,7 +28,7 @@ public static class PositionUtilities
     /// <returns>Positions and rotations of objects on the circle</returns>
     public static IEnumerable<PositionAndRotation> GetCirclePositions(int count, float radius)
     {
-        Logger.Debug($"Generating circle positions for radius: {radius}", UtilitiesPlugin.PluginConfig.Debug);
+        Logger.Debug($"Generating circle positions for radius: {radius}", UtilitiesPlugin.Debug);
         var angle = 360f / count;
         for (var i = 0; i < count; i++)
         {

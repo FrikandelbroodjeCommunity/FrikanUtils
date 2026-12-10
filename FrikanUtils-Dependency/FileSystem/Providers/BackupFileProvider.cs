@@ -15,9 +15,9 @@ namespace FrikanUtils.FileSystem.Providers;
 /// The <see cref="BackupFileProvider"/> will allow plugins to register a URL to download the file from, when all other file providers fail.
 /// It will only re-download the file when the plugin version is updated<br/>
 /// <br/>
-/// Filename and folder combinations must be unique to prevent conflicts with other plugins. Recommended to use something like <c>{folder}/{username}.{filename}.{extension}</c>.<br/>
+/// Filename and folder combinations must be unique to prevent conflicts with other plugins. Recommended to use something like <c>{folder}/{developer}.{filename}.{extension}</c>.<br/>
 /// <br/>
-/// To update a file using the backup provider, the filename must be updated (e.g. by adding .v2 as part of the filename).
+/// To update a file using the backup provider, the filename must be updated (e.g. by adding .v2 as part of the filename) or the version of the plugin changed.
 /// </summary>
 public class BackupFileProvider : BaseFileProvider
 {
@@ -79,7 +79,7 @@ public class BackupFileProvider : BaseFileProvider
             }
         
             Logger.Info($"Attempting to download {folder}/{holidayFilename} ({info.Version}) from a backup URL");
-            var response = await _httpClient.GetAsync(info.URL);
+            var response = await _httpClient.GetAsync(info.URL.Replace("{file_name}", holidayFilename));
             if (!response.IsSuccessStatusCode)
             {
                 continue;
@@ -122,6 +122,8 @@ public class BackupFileProvider : BaseFileProvider
         => RegisterBackup(plugin.Version, filename, folder, url, holidayTypes);
 
     /// <summary>
+    /// Filename and folder combinations must be unique to prevent conflicts with other plugins. Recommended to use something like <c>{folder}/{developer}.{filename}.{extension}</c>.<br/>
+    /// <br/>
     /// Register a backup URL for a required file for the plugin.
     /// If the file cannot be found elsewhere, it will be downloaded from the given URL.
     /// The filename and folder must match exactly for the backup to work.<br/>
@@ -149,12 +151,11 @@ public class BackupFileProvider : BaseFileProvider
     /// </summary>
     /// <param name="username">The username or organization name that owns the repository</param>
     /// <param name="repository">The name of the repository</param>
-    /// <param name="filename">The name of the file, including extension</param>
     /// <param name="versionFormat">The format of the tag</param>
     /// <returns>Formatted GitHub URL</returns>
-    public static string GetGithubUrl(string username, string repository, string filename,
+    public static string GetGithubUrl(string username, string repository,
         string versionFormat = "{0}.{1}.{2}")
-        => $"https://github.com/{username}/{repository}/releases/download/{versionFormat}/{filename}";
+        => $"https://github.com/{username}/{repository}/releases/download/{versionFormat}/{{file_name}}";
     
     private struct BackupInfo(Version version, string url, HolidayType[] holidayTypes)
     {

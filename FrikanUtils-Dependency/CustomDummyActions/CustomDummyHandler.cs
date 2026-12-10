@@ -7,7 +7,7 @@ namespace FrikanUtils.CustomDummyActions;
 /// Handles the custom dummy system.
 /// You should register the modules you want to be visible here.
 /// </summary>
-public static class RaHandler
+public static class CustomDummyHandler
 {
     internal static readonly List<DummyModuleBase> Modules = [];
 

@@ -119,7 +119,7 @@
     <Compile Include="CustomDummyActions\Patches\CachePatch.cs" />
     <Compile Include="CustomDummyActions\Patches\ExecuteDummyPatch.cs" />
     <Compile Include="CustomDummyActions\Patches\LoadActionsPatch.cs" />
-    <Compile Include="CustomDummyActions\RaHandler.cs" />
+    <Compile Include="CustomDummyActions\CustomDummyHandler.cs" />
     <Compile Include="CustomItems\CustomItem.cs" />
     <Compile Include="CustomItems\CustomItemHandler.cs" />
     <Compile Include="CustomItems\CustomScp1344Item.cs" />
@@ -143,7 +143,6 @@
     <Compile Include="Keycard\Patches\CustomKeycard914Patch.cs" />
     <Compile Include="Keycard\Patches\KeycardCollisionPatch.cs" />
     <Compile Include="Keycard\RainbowKeycardHandler.cs" />
-    <Compile Include="Localization\LocalizationHandler.cs" />
     <Compile Include="Modules\Audio\AudioModule.cs" />
     <Compile Include="Modules\Audio\GlobalSettings\MuteSetting.cs" />
     <Compile Include="Modules\Audio\GlobalSettings\SpeakerVolumeSetting.cs" />

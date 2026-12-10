@@ -125,7 +125,6 @@
     <ItemGroup>
       <Content Include="Directory.Build.targets" />
       <EmbeddedResource Include="FrikanUtils_Dependency.dll" />
-      <Content Include="README.md" />
     </ItemGroup>
     <ItemGroup>
       <ProjectReference Include="..\FrikanUtils-Dependency\FrikanUtils-Dependency.csproj">
