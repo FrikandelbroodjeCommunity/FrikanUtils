@@ -50,7 +50,7 @@
       <HintPath>$(SL_DEPENDENCIES)\0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-      <HintPath>$(SL_REFERENCES)\Assembly-CSharp-publicized.dll</HintPath>
+      <HintPath>$(SL_REFERENCES)\Assembly-CSharp.dll</HintPath>
     </Reference>
     <Reference Include="DigitalDust">
       <HintPath>$(SL_REFERENCES)\DigitalDust.dll</HintPath>
@@ -58,11 +58,11 @@
     <Reference Include="CommandSystem.Core">
       <HintPath>$(SL_REFERENCES)\CommandSystem.Core.dll</HintPath>
     </Reference>
-    <Reference Include="LabApi">
-      <HintPath>$(SL_REFERENCES)\LabApi.dll</HintPath>
+    <Reference Include="LabApi, Version=2.0.0.0, Culture=neutral, processorArchitecture=Amd64">
+      <HintPath>..\packages\Northwood.LabAPI.2.0.0-beta.2\lib\net48\LabApi.dll</HintPath>
     </Reference>
     <Reference Include="Northwood.SCPSL">
-      <HintPath>$(SL_REFERENCES)\Northwood.SCPSL-publicized.dll</HintPath>
+      <HintPath>$(SL_REFERENCES)\Northwood.SCPSL-Publicized.dll</HintPath>
     </Reference>
     <Reference Include="Northwood.Versioning">
       <HintPath>$(SL_REFERENCES)\Northwood.Versioning.dll</HintPath>
