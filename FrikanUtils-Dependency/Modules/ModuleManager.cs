@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using FrikanUtils.Modules.Audio;
+using FrikanUtils.Modules.Mer;
 using LabApi.Features.Console;
 
 namespace FrikanUtils.Modules;
@@ -97,6 +98,7 @@ public static class ModuleManager
         return module switch
         {
             AvailableModules.Audio => new AudioModule(),
+            AvailableModules.Mer => new MerModule(),
             _ => throw new ArgumentOutOfRangeException(nameof(module), module, null)
         };
     }

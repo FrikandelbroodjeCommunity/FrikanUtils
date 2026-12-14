@@ -79,8 +79,8 @@
     <Reference Include="Pooling">
       <HintPath>$(SL_REFERENCES)\Pooling.dll</HintPath>
     </Reference>
-    <Reference Include="ProjectMER">
-      <HintPath>$(SL_DEPENDENCIES)\ProjectMER-publicized.dll</HintPath>
+    <Reference Include="MER">
+      <HintPath>$(SL_DEPENDENCIES)\MER.dll</HintPath>
     </Reference>
     <Reference Include="System"/>
     <Reference Include="System.Core"/>
@@ -155,6 +155,15 @@
     <Compile Include="Modules\Audio\Players\SpeakerAudioPlayer.cs" />
     <Compile Include="Modules\AvailableModules.cs" />
     <Compile Include="Modules\IModule.cs" />
+    <Compile Include="Modules\Mer\Components\TriggerPrimitive.cs" />
+    <Compile Include="Modules\Mer\Data\DoorInfo.cs" />
+    <Compile Include="Modules\Mer\Data\Interactable.cs" />
+    <Compile Include="Modules\Mer\MerEventHandler.cs" />
+    <Compile Include="Modules\Mer\MerModule.cs" />
+    <Compile Include="Modules\Mer\Patches\HolidayMerPatch.cs" />
+    <Compile Include="Modules\Mer\Utilities\MerUtilities.cs" />
+    <Compile Include="Modules\Mer\Utilities\MerUtilitiesLoaders.cs" />
+    <Compile Include="Modules\Mer\Utilities\MerUtilitiesSpawners.cs" />
     <Compile Include="Modules\ModuleManager.cs" />
     <Compile Include="Modules\RequireAssemblyModule.cs" />
     <Compile Include="Npc\BaseNpc.cs" />

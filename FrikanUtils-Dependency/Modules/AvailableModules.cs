@@ -9,4 +9,9 @@ public enum AvailableModules
     /// The audio module can be used to play audio files in-game.
     /// </summary>
     Audio,
+    
+    /// <summary>
+    /// Module that contains helpers for Map Editor Reborn (MER).
+    /// </summary>
+    Mer
 }
